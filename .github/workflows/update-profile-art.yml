@@ -10,9 +10,14 @@ name: Update profile art
 permissions:
   contents: write
 
+concurrency:
+  group: update-profile-art-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   heatmap:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     env:
       GH_USERNAME: ${{ github.repository_owner }}
     steps:
@@ -27,4 +32,3 @@ jobs:
         with:
           commit_message: "chore: refresh contribution graph [skip ci]"
           file_pattern: "data/contributions.json contrib-heatmap.svg"
-
